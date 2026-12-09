@@ -1,0 +1,36 @@
+.env
+.env.*
+
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+*.test
+
+# Code coverage profiles and other test artifacts
+*.out
+coverage.*
+!coverage.go
+*.coverprofile
+profile.cov
+
+# Go workspace file
+go.work
+go.work.sum
+
+# tokens
+*tokens.json
+
+# env file
+.env
+.env.*
+
+tmp/
+
+.DS_Store
+
+utils.*
+
+database-metrics

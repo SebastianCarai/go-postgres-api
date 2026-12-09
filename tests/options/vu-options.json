@@ -1,0 +1,58 @@
+
+{
+    "scenarios": {
+        "api": {
+            "executor": "ramping-vus",
+            "startVUs": 0,
+            "gracefulRampDown": "30s",
+            "gracefulStop": "30s",
+            "stages": [
+                { "target": 500,  "duration": "10s" },
+                { "target": 500,  "duration": "20s" },
+
+                { "target": 1000, "duration": "10s" },
+                { "target": 1000, "duration": "20s" },
+
+                { "target": 2000, "duration": "10s" },
+                { "target": 2000, "duration": "20s" },
+
+                { "target": 3500, "duration": "10s" },
+                { "target": 3500, "duration": "40s" },
+
+                { "target": 5000, "duration": "10s" },
+                { "target": 5000, "duration": "40s" },
+
+                { "target": 7500, "duration": "10s" },
+                { "target": 7500, "duration": "5m" },
+
+                { "target": 0, "duration": "15s" }
+            ]
+        }
+    },
+    "summaryTrendStats": [
+        "avg",
+        "min",
+        "med",
+        "max",
+        "p(90)",
+        "p(95)",
+        "p(99)",
+        "p(99.9)"
+    ],
+    "thresholds": {
+        "http_req_failed": ["rate<0.01"],
+        "http_req_duration": ["p(95)<500", "p(99)<1000"],
+
+        "http_req_duration{endpoint:get_feed}": ["p(95)<500"],
+        "http_req_duration{endpoint:get_post}": ["p(95)<300"],
+        "http_req_duration{endpoint:add_like}": ["p(95)<300"],
+        "http_req_duration{endpoint:add_comment}": ["p(95)<300"],
+        "http_req_duration{endpoint:add_post}": ["p(95)<750"],
+
+        "http_req_failed{endpoint:add_like}": ["rate<0.01"],
+        "http_req_failed{endpoint:add_comment}": ["rate<0.01"],
+        "http_req_failed{endpoint:add_post}": ["rate<0.01"],
+
+        "checks": ["rate>0.99"]
+    }
+}
