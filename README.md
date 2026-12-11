@@ -11,14 +11,10 @@ This paper will not only show how different implementations can improve performa
 The project is inspired by [How many users can one server hold?](https://benchmarks.arjaythedev.com/) by [arjaythedev.com](https://www.arjaythedev.com/).
 
 The HTTP Server is written in **Golang** , the database of choice is **PostgreSQL**, and the testing tool is **Grafana k6**.
-<br>
-
 
 <br>
 
 ## Project structure
-
-#### API endpoints
 
 The API has 5 testable enpoints:
 - **GET /** &rarr; loads a user's homepage feed: the 20 most recent posts from the people they are following;
@@ -30,7 +26,7 @@ The API has 5 testable enpoints:
 <br>
 
 #### The database
-The database of choice for is PostgreSQL. The tables are organized with the following structure:
+The database of choice is PostgreSQL. Tables are organized with the following schema:
 
 <img
     src="report/public/db-schema.svg"
@@ -41,9 +37,6 @@ The database of choice for is PostgreSQL. The tables are organized with the foll
 
 
 All tables have indexes set on the primary key; for the *likes* and *follows* tables indexes are set as ```PRIMARY KEY, btree (user_id, post_id)``` and ```PRIMARY KEY, btree (follower_id, followee_id)```. More will be added and removed as tests proceed.
-
-
-
 
 <br>
 
@@ -60,7 +53,7 @@ Tests were conducted on the followig dataset:
 |comments   |1,000,000      |89 MB      |52 MB        |
 
 
-The data distribution is not linear, but, with the use of a deterministic weighted system, it reflects a more realistic and edge-casing scenario.
+The data distribution is not linear, but, with the use of a deterministic weighted system, it reflects a more realistic scenario.
 
 <details>
 <summary><strong>View metric charts and data dist</strong></summary>
@@ -93,3 +86,7 @@ The data distribution is not linear, but, with the use of a deterministic weight
     />
 </div>
 </details>
+
+<br>
+
+This choice has been made to reflect edge-casing scenarios that could realistically happen: few user with more followers or more accounts followed; few particularly active users who publish more posts than the average; few viral post with lots of likes and comments. Having this data distribution exposes the proposed solutions to a real testing ground, in which bottlenecks and flaws could arise.

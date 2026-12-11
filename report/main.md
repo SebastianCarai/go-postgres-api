@@ -11,10 +11,6 @@ This paper will not only show how different implementations can improve performa
 The project is inspired by [How many users can one server hold?](https://benchmarks.arjaythedev.com/) by [arjaythedev.com](https://www.arjaythedev.com/).
 
 The HTTP Server is written in **Golang** , the database of choice is **PostgreSQL**, and the testing tool is **Grafana k6**.
-<br>
 
-
-@import "api-structure.md"
+@import "api-structure.md" 
 @import "data-seeding.md"
-
-

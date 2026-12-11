@@ -2,8 +2,6 @@
 
 ## Project structure
 
-#### API endpoints
-
 The API has 5 testable enpoints:
 - **GET /** &rarr; loads a user's homepage feed: the 20 most recent posts from the people they are following;
 - **GET /posts/{id}** &rarr; load post details;
@@ -14,7 +12,7 @@ The API has 5 testable enpoints:
 <br>
 
 #### The database
-The database of choice for is PostgreSQL. The tables are organized with the following structure:
+The database of choice is PostgreSQL. Tables are organized with the following schema:
 
 <img
     src="./public/db-schema.svg"
@@ -25,6 +23,3 @@ The database of choice for is PostgreSQL. The tables are organized with the foll
 
 
 All tables have indexes set on the primary key; for the *likes* and *follows* tables indexes are set as ```PRIMARY KEY, btree (user_id, post_id)``` and ```PRIMARY KEY, btree (follower_id, followee_id)```. More will be added and removed as tests proceed.
-
-
-

@@ -13,7 +13,7 @@ Tests were conducted on the followig dataset:
 |comments   |1,000,000      |89 MB      |52 MB        |
 
 
-The data distribution is not linear, but, with the use of a deterministic weighted system, it reflects a more realistic and edge-casing scenario.
+The data distribution is not linear, but, with the use of a deterministic weighted system, it reflects a more realistic scenario.
 
 <details>
 <summary><strong>View metric charts and data dist</strong></summary>
@@ -46,3 +46,7 @@ The data distribution is not linear, but, with the use of a deterministic weight
     />
 </div>
 </details>
+
+<br>
+
+This choice has been made to reflect edge-casing scenarios that could realistically happen: few user with more followers or more accounts followed; few particularly active users who publish more posts than the average; few viral post with lots of likes and comments. Having this data distribution exposes the proposed solutions to a real testing ground, in which bottlenecks and flaws could arise.
