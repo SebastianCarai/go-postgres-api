@@ -1,1 +1,1 @@
-@import "./report/main.md"
+See [Report](report/main.md) for details.
