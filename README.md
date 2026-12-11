@@ -16,6 +16,8 @@ The HTTP Server is written in **Golang** , the database of choice is **PostgreSQ
 <br>
 
 
+<br>
+
 ## Project structure
 
 #### API endpoints
@@ -35,7 +37,7 @@ The database of choice for is PostgreSQL. The tables are organized with the foll
 <img
     src="report/public/db-schema.svg"
     alt="Database schema"
-    style="max-width: 680px; width: 100%; height: auto; display: block; margin-top: 1.5rem; margin-bottom: 1.5rem;"
+    style="max-width: 480px; width: 100%; height: auto; display: block; margin-top: 1.5rem; margin-bottom: 1.5rem;"
 />
 
 
@@ -43,6 +45,8 @@ All tables have indexes set on the primary key; for the *likes* and *follows* ta
 
 
 
+
+<br>
 
 ## Data seeding
 
