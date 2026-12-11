@@ -1,19 +1,32 @@
 ## Data seeding
 
-Tests were on the followig dataset:
+Tests were conducted on the followig dataset:
 
-|table_name |number_of_rows |table_size |index_size |
-|-----------|---------------|-----------|-----------|
-|users      |50,000         |7.3 MB     |7.3 MB     |
-|posts      |1,000,000      |193 MB     |43 MB      |
-|follows    |10,000,000     |498 MB     |847 MB     |
-|likes      |15,000,000     |747 MB     |597 MB     |
-|comments   |3,000,000      |266 MB     |155 MB     |
+|table_name |number_of_rows |table_size |indexes_size |
+|-----------|---------------|-----------|-------------|
+|users      |100,000        |14 MB      |14 MB        |
+|posts      |2,000,000      |208 MB     |43 MB        |
+|follows    |15,000,000     |747 MB     |684 MB       |
+|likes      |5,000,000      |249 MB     |232 MB       |
+|comments   |1,000,000      |89 MB      |52 MB        |
 
-*(index_size value contain unique constraints aswell)*
 
-The data distribution is not linear, but, with the use of a deterministic weighted system, it reflects a more realistic and edge-casing scenario. As a result:
+The data distribution is not linear, but, with the use of a deterministic weighted system, it reflects a more realistic and edge-casing scenario.
+
+<details>
+<summary><strong>View metric charts and data dist</strong></summary>
+
 <div style="display:flex; flex-wrap: wrap;">
+    <img
+        src="./public/data-seeding/followers_per_user-frequency.png"
+        alt="Database schema"
+        style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
+    />
+    <img
+        src="./public/data-seeding/following_per_user-frequency.png"
+        alt="Database schema"
+        style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
+    />
     <img
         src="./public/data-seeding/posts_per_user-frequency.png"
         alt="Database schema"
@@ -22,11 +35,12 @@ The data distribution is not linear, but, with the use of a deterministic weight
     <img
         src="./public/data-seeding/likes_per_post-frequency.png"
         alt="Database schema"
-        style="display: block; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
+        style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
     />
     <img
         src="./public/data-seeding/comments_per_post-frequency.png"
         alt="Database schema"
-        style="display: block; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
+        style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
     />
 </div>
+</details>
