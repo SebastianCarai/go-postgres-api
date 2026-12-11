@@ -1,3 +1,5 @@
+name: data-intensive-api
+
 services:
   api:
     build: .
