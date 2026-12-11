@@ -38,7 +38,7 @@ The database of choice for is PostgreSQL. The tables are organized with the foll
     src="report/public/db-schema.svg"
     alt="Database schema"
     width="480"
-    style="max-width: 480px; width: 100%; height: auto; display: block; margin-top: 1.5rem; margin-bottom: 1.5rem;"
+    style="max-width: 480px; width: 100%; height: auto; display: block; margin: 1.5rem 0;"
 />
 
 
