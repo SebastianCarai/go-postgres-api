@@ -31,8 +31,9 @@ The API has 5 testable enpoints:
 
 #### The database
 The database of choice for is PostgreSQL. The tables are organized with the following structure:
+
 <img
-    src="./public/db-schema.svg"
+    src="report/public/db-schema.svg"
     alt="Database schema"
     style="max-width: 680px; width: 100%; height: auto; display: block; margin-top: 1.5rem; margin-bottom: 1.5rem;"
 />
@@ -63,27 +64,27 @@ The data distribution is not linear, but, with the use of a deterministic weight
 
 <div style="display:flex; flex-wrap: wrap;">
     <img
-        src="./public/data-seeding/followers_per_user-frequency.png"
+        src="report/public/data-seeding/followers_per_user-frequency.png"
         alt="Database schema"
         style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
     />
     <img
-        src="./public/data-seeding/following_per_user-frequency.png"
+        src="report/public/data-seeding/following_per_user-frequency.png"
         alt="Database schema"
         style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
     />
     <img
-        src="./public/data-seeding/posts_per_user-frequency.png"
+        src="report/public/data-seeding/posts_per_user-frequency.png"
         alt="Database schema"
         style="display: block; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
     />
     <img
-        src="./public/data-seeding/likes_per_post-frequency.png"
+        src="report/public/data-seeding/likes_per_post-frequency.png"
         alt="Database schema"
         style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
     />
     <img
-        src="./public/data-seeding/comments_per_post-frequency.png"
+        src="report/public/data-seeding/comments_per_post-frequency.png"
         alt="Database schema"
         style="display: block; margin-top: 1rem; min-width: 440px; max-width: 600px; width: 50%; height: auto;"
     />
