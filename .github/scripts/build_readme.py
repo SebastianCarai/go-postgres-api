@@ -2,7 +2,7 @@ import os
 import re
 from pathlib import Path
 
-ROOT_DIR = Path.cwd().resolve()
+ROOT_DIR = Path(__file__).resolve().parents[2]
 
 def rewrite_image_paths(content, current_dir):
     # Rewrite standard Markdown images: ![alt](path)
@@ -45,6 +45,10 @@ def resolve_imports(file_path):
     return pattern.sub(replacer, content)
 
 if __name__ == "__main__":
-    main_report = Path("report/main.md")
+    main_report = ROOT_DIR / "report/main.md"
     compiled_md = resolve_imports(main_report)
-    Path("README.md").write_text(compiled_md, encoding="utf-8")
+
+    output_path = ROOT_DIR / "README.md"
+    output_path.write_text(compiled_md, encoding="utf-8")
+
+    print(f"Successfully generated {output_path}")
