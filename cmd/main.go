@@ -2,6 +2,7 @@ package main
 
 import (
 	"data-intensive-api/cmd/internals/db"
+	"data-intensive-api/cmd/internals/metrics"
 	"data-intensive-api/cmd/internals/routes"
 	"log"
 	"net/http"
@@ -15,6 +16,8 @@ import (
 func main(){
 
 	db.ConnectDB()
+	
+	metrics.RegisterPoolMetrics(db.Pool)
 
 	mux := http.NewServeMux()
 	routes.SetupRoutes(mux)
@@ -49,7 +52,14 @@ func main(){
 	// go logConnectionPoolStats()
 	// go func() { log.Println(http.ListenAndServe("localhost:6060", nil)) }()
 
-	log.Println("Server started and listening on port 8080")
+	go func() {
+		log.Println("Metrics server listening on port 9091")
+
+		if err := metrics.StartServer(); err != nil {
+			log.Printf("Metrics server error: %v", err)
+		}
+	}()
+
 	log.Fatal(server.ListenAndServe())
 }
 
