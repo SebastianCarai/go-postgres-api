@@ -13,6 +13,7 @@ The API has 5 testable enpoints:
 
 #### The database
 The database of choice for is PostgreSQL. The tables are organized with the following structure:
+
 <img
     src="./public/db-schema.svg"
     alt="Database schema"
