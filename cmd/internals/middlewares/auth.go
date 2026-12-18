@@ -3,7 +3,7 @@ package middlewares
 import (
 	"context"
 	"data-intensive-api/cmd/internals/utils/auth"
-	"log"
+	"log/slog"
 	"net/http"
 	"slices"
 	"strings"
@@ -22,7 +22,7 @@ func AuthMiddleware(next http.Handler) http.Handler{
 		// Check Authorization header
 		authorizationHeader := strings.Split(r.Header.Get("Authorization"), "Bearer ")
 		if len(authorizationHeader) != 2{
-			log.Println("Malformed auth token")
+			slog.Error("Malformed auth token")
 			http.Error(w, "Malformed auth token", http.StatusUnauthorized)
 			return
 		}

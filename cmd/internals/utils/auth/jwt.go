@@ -16,7 +16,7 @@ func CreateToken(id int, email string) (string, error){
 		jwt.MapClaims{
 			"id": id,
 			"email": email,
-			"exp": time.Now().Add(time.Hour * 72).Unix(),
+			"exp": time.Now().Add(time.Hour * 720).Unix(),
 		},
 	)
 

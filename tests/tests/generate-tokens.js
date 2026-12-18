@@ -7,7 +7,7 @@ export const options = {
         generate_tokens: {
             executor: 'shared-iterations',
             vus: 1,
-            iterations: 10000,
+            iterations: 50000,
             maxDuration: '30m'
         }
     },
