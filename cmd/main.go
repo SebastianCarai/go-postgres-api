@@ -2,25 +2,21 @@ package main
 
 import (
 	"data-intensive-api/cmd/internals/db"
+	logger "data-intensive-api/cmd/internals/logs"
 	"data-intensive-api/cmd/internals/routes"
 	"log"
 	"net/http"
-
-	_ "net/http/pprof"
 	"time"
-
-	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func main(){
+
+	logger.SetLogger()
 
 	db.ConnectDB()
 
 	mux := http.NewServeMux()
 	routes.SetupRoutes(mux)
-	
-	// Use default middlewares on all routes
-	// handler := middlewares.ChainMiddlewares(mux, middlewares.Logger, middlewares.AuthMiddleware)
 	
 	server := &http.Server{
 		
@@ -42,34 +38,5 @@ func main(){
 		IdleTimeout: 60*time.Second,      // timeout to keep a connection open waiting for the next request 
 	}
 
-
-	/**
-	* Monitor
-	*/
-	// go logConnectionPoolStats()
-	// go func() { log.Println(http.ListenAndServe("localhost:6060", nil)) }()
-
 	log.Fatal(server.ListenAndServe())
-}
-
-
-
-func logConnectionPoolStats() {
-	var prev *pgxpool.Stat
-	for range time.Tick(time.Second) {
-		s := db.Pool.Stat()
-		if prev != nil {
-			acquires := s.AcquireCount() - prev.AcquireCount()
-
-			var avgWait time.Duration
-			if acquires > 0 {
-				avgWait = (s.AcquireDuration() - prev.AcquireDuration()) / time.Duration(acquires)
-			}
-
-			log.Printf("pool in_use=%d/%d idle=%d acquires/s=%d had_to_wait=%d avg_wait=%s",
-				s.AcquiredConns(), s.MaxConns(), s.IdleConns(),
-				acquires, s.EmptyAcquireCount()-prev.EmptyAcquireCount(), avgWait)
-		}
-		prev = s
-	}
 }
