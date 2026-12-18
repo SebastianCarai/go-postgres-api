@@ -5,6 +5,7 @@ import (
 	logger "data-intensive-api/cmd/internals/logs"
 	"data-intensive-api/cmd/internals/routes"
 	"log"
+	"log/slog"
 	"net/http"
 	"time"
 )
@@ -38,5 +39,7 @@ func main(){
 		IdleTimeout: 60*time.Second,      // timeout to keep a connection open waiting for the next request 
 	}
 
+	slog.Info("Starting server on port :8080")
 	log.Fatal(server.ListenAndServe())
+
 }
