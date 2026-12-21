@@ -7,8 +7,8 @@ export const options = {
         generate_tokens: {
             executor: 'shared-iterations',
             vus: 1,
-            iterations: 50000,
-            maxDuration: '30m'
+            iterations: 16476,
+            maxDuration: '200m'
         }
     },
     thresholds: {
@@ -18,12 +18,11 @@ export const options = {
 };
 
 const password = "!admin1234";
-
-// scp seba@129.121.194.92:/home/seba/apps/data-intensive-api/tests/tests/tokens.json /Users/sebastiancarai/Desktop/Programming/go-postgres-api/tests/tests
+const offset = 83524;
 
 export default function() {
 
-    const userId = exec.scenario.iterationInTest + 1;
+    const userId = exec.scenario.iterationInTest + 1 + offset;
     const email = `email-${userId}@example.com`;
 
     const res = http.post(
@@ -51,3 +50,6 @@ export default function() {
         console.log(res.body);
     }
 }
+
+
+// scp seba@129.121.194.92:/home/seba/apps/data-intensive-api/tests/tests/tokens.json /Users/sebastiancarai/Desktop/Programming/go-postgres-api/tests/tests

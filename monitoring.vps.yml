@@ -1,0 +1,75 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    volumes:
+      - prometheus-data:/prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - monitoring
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=7d'
+      - '--storage.tsdb.retention.size=2GB'
+    ports:
+      - 127.0.0.1:9090:9090
+    restart: unless-stopped
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+    command:
+      - '--path.rootfs=/host'
+    networks:
+      - monitoring
+  postgres-exporter:
+      image: prometheuscommunity/postgres-exporter:latest
+      container_name: postgres-exporter
+      restart: unless-stopped
+      networks:
+        - monitoring
+        - api-network
+      environment:
+        DATA_SOURCE_URI: "postgres:5432/${POSTGRES_DB}?sslmode=disable"
+        DATA_SOURCE_USER: ${POSTGRES_EXPORTER_USER}
+        DATA_SOURCE_PASS: ${POSTGRES_EXPORTER_PASSWORD}
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor
+    container_name: cadvisor
+    privileged: true
+    devices:
+      - /dev/kmsg:/dev/kmsg
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    command:
+      - "--docker_only=true"
+      - "--housekeeping_interval=5s"
+    networks:
+      - monitoring
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1"
+    restart: unless-stopped
+
+networks:
+  monitoring:
+    driver: bridge
+
+  api-network:
+    external: true
+    name: data-intensive-api_default
+
+volumes:
+  prometheus-data:
+    external: true
+    name: data-intensive-api_prometheus-data

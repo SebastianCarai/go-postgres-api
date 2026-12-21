@@ -23,7 +23,7 @@ func AuthMiddleware(next http.Handler) http.Handler{
 		authorizationHeader := strings.Split(r.Header.Get("Authorization"), "Bearer ")
 		if len(authorizationHeader) != 2{
 			slog.Error("Malformed auth token")
-			http.Error(w, "Malformed auth token", http.StatusUnauthorized)
+			http.Error(w, "Malformed auth token!", http.StatusUnauthorized)
 			return
 		}
 

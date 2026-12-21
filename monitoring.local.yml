@@ -1,0 +1,10 @@
+services:
+  grafana:
+    container_name: grafana
+    image: grafana/grafana
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - grafana-data:/var/lib/grafana
+volumes:
+  grafana-data:

@@ -1,16 +1,48 @@
 COMPOSE = docker compose
 
-VPS_COMPOSE = $(COMPOSE) \
-	-f docker-compose.yml \
-	-f docker-compose.vps.yml
+COMPOSE_VPS = $(COMPOSE) -f docker-compose.vps.yml
+MONITOR_VPS = $(COMPOSE) -f monitoring.vps.yml
 
-.PHONY: dev dev-stop deploy
+COMPOSE_LOCAL = $(COMPOSE) -f docker-compose.local.yml
+MONITOR_LOCAL = $(COMPOSE) -f monitoring.local.yml
 
-dev:
-	$(COMPOSE) up -d --build
+# VPS
+up:
+	$(COMPOSE_VPS) up -d
+stop:
+	$(COMPOSE_VPS) stop
+down:
+	$(COMPOSE_VPS) down
+monitor:
+	$(MONITOR_VPS) up -d
+stop-monitor:
+	$(MONITOR_VPS) stop
+down-monitor:
+	$(MONITOR_VPS) down
+restart-api:
+	$(COMPOSE_VPS) restart go-api
+restart-db:
+	$(COMPOSE_VPS) restart postgres-db
 
-dev-stop:
-	$(COMPOSE) stop
 
-deploy:
-	$(VPS_COMPOSE) up -d --build
+# Local
+l-up:
+	$(COMPOSE_LOCAL) up -d
+l-stop:
+	$(COMPOSE_LOCAL) stop
+l-down:
+	$(COMPOSE_LOCAL) down
+l-monitor:
+	$(MONITOR_LOCAL) up -d
+l-stop-monitor:
+	$(MONITOR_LOCAL) stop
+l-down-monitor:
+	$(MONITOR_LOCAL) down
+l-restart-api:
+	$(COMPOSE_LOCAL) restart go-api
+l-restart-db:
+	$(COMPOSE_LOCAL) restart postgres-db
+
+
+
+

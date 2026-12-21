@@ -21,8 +21,8 @@ go.work
 go.work.sum
 
 # tokens
-*tokens.json
-*tokens.log
+/tokens.json
+/tokens.log
 
 # env file
 .env
@@ -32,10 +32,9 @@ tmp/
 
 .DS_Store
 
-utils.*
+/utils.*
 
 report
-
 database-metrics
 
 
