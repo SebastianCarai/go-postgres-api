@@ -10,7 +10,7 @@ services:
         condition: service_healthy
     networks:
       - api-network
-      - monitoring
+      - monitoring-network
     ports:
       - "8080:8080"
 
@@ -37,8 +37,9 @@ volumes:
 
 networks:
   api-network:
-    driver: bridge
-  
-  monitoring:
     external: true
-    name: data-intensive-api_monitoring
+    name: api-network
+  
+  monitoring-network:
+    external: true
+    name: monitoring-network
