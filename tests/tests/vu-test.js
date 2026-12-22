@@ -6,7 +6,7 @@ import exec from 'k6/execution';
 
 
 const tokens = new SharedArray("tokens", () => {
-    return JSON.parse(open("../tests/tokens.json"))
+    return JSON.parse(open("../tokens.json"))
 })
 
 const host = __ENV.HOSTNAME
@@ -17,7 +17,6 @@ export function setup() {
     const data = res.json()
 
     return {
-        userCount: data.userCount,
         postCount: data.postCount
     };
 }
@@ -26,7 +25,7 @@ export function setup() {
  * Run basic test.
  * Open feed, open post details, add likes and comments, and create new posts
 */
-export default function({ userCount, postCount }){
+export default function({ postCount }){
     const userIndex = exec.vu.idInTest - 1;
     let authToken = "Bearer " + tokens[userIndex];
 

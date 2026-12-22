@@ -48,3 +48,46 @@ SELECT
     ) AS hit_pct  -- percentage of cache reads on total requests
 FROM pg_stat_database
 WHERE datname = current_database();
+
+
+
+
+
+-- Feed query
+explain (analyze, buffers) WITH feed AS MATERIALIZED (
+    SELECT
+        p.id,
+        p.created_at
+    FROM follows f
+    CROSS JOIN LATERAL (
+        SELECT
+            p.id,
+            p.created_at
+        FROM posts p
+        WHERE p.author = f.followee_id
+        ORDER BY p.created_at DESC, p.id DESC
+        LIMIT 20
+    ) p
+    WHERE f.follower_id = 75353
+    ORDER BY p.created_at DESC, p.id DESC
+    LIMIT 20
+)
+SELECT p.id, p.content, p.author, p.likes_count, p.comments_count
+FROM feed
+join posts p on p.id = feed.id
+order by feed.created_at desc, feed.id desc;
+
+
+-- Users with the most following activity
+select f.follower_id, count(f.followee_id) as number_of_following
+from follows f
+group by f.follower_id
+order by number_of_following desc
+limit 10;
+
+-- Users with more followers
+select f.followee_id, count(f.follower_id) as number_of_followers
+from follows f
+group by f.followee_id
+order by number_of_followers desc
+limit 10;

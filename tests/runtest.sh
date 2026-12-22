@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -17,6 +16,6 @@ set +a
 mkdir -p "$out_dir"
 
 
-k6 run $testfile\
+k6 run $test_file\
     --config "$config_file" \
     -e "HOSTNAME=$BASE_URL"

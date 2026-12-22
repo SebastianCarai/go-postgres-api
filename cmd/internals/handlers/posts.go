@@ -25,18 +25,28 @@ func HomepageFeedHandler(w http.ResponseWriter, r *http.Request){
 	// Get rows from 
 	rows, queryErr := db.Pool.Query(
 		r.Context(), 
-		`select p.id, p.author, p.content, p.likes_count, p.comments_count
-		from follows f
-		cross join lateral(
-			select *
-			from posts p
-			where p.author = f.followee_id
-			order by p.created_at desc, p.id desc
-			limit 20
-		) p
-		where f.follower_id = $1
-		order by p.created_at desc, p.id desc
-		limit 20;`,
+		`explain (analyze, buffers) WITH feed AS MATERIALIZED (
+			SELECT
+				p.id,
+				p.created_at
+			FROM follows f
+			CROSS JOIN LATERAL (
+				SELECT
+					p.id,
+					p.created_at
+				FROM posts p
+				WHERE p.author = f.followee_id
+				ORDER BY p.created_at DESC, p.id DESC
+				LIMIT 20
+			) p
+			WHERE f.follower_id = $1
+			ORDER BY p.created_at DESC, p.id DESC
+			LIMIT 20
+		)
+		SELECT p.id, p.content, p.author, p.likes_count, p.comments_count
+		FROM feed
+		join posts p on p.id = feed.id
+		order by feed.created_at desc, feed.id desc;`,
 		claims.Id,
 	)
 	if queryErr != nil{
