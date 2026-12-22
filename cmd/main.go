@@ -3,6 +3,7 @@ package main
 import (
 	"data-intensive-api/cmd/internals/db"
 	logger "data-intensive-api/cmd/internals/logs"
+	"data-intensive-api/cmd/internals/metrics"
 	"data-intensive-api/cmd/internals/routes"
 	"log"
 	"log/slog"
@@ -13,6 +14,12 @@ import (
 func main(){
 
 	logger.SetLogger()
+
+	go func ()  {
+		if err := metrics.InitMetrics(); err != nil {
+			slog.Error("Failed to start metrics endpoint on port :2112", "error", err.Error())
+		}
+	}()
 
 	db.ConnectDB()
 

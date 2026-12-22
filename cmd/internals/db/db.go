@@ -25,8 +25,8 @@ func ConnectDB(){
 	}
 
     // --- Connection limits ---
-    config.MaxConns = 20
-    config.MinConns = 8
+    config.MaxConns = 6
+    config.MinConns = 3
 
     config.MaxConnIdleTime = 5 * time.Minute // Idle (inactive) connections older than this are closed
 
