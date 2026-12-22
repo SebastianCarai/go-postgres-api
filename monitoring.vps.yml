@@ -67,7 +67,7 @@ networks:
 
   api-network:
     external: true
-    name: data-intensive-api_default
+    name: data-intensive-api_api-network
 
 volumes:
   prometheus-data:

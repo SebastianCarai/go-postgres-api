@@ -34,3 +34,11 @@ services:
 
 volumes:
   pgdata:
+
+networks:
+  api-network:
+    driver: bridge
+  
+  monitoring:
+    external: true
+    name: data-intensive-api_monitoring
