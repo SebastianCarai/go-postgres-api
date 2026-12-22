@@ -9,6 +9,8 @@ MONITOR_LOCAL = $(COMPOSE) -f monitoring.local.yml
 # VPS
 up:
 	$(COMPOSE_VPS) up -d
+restart:
+	$(COMPOSE_VPS) restart
 stop:
 	$(COMPOSE_VPS) stop
 down:
@@ -28,6 +30,8 @@ restart-db:
 # Local
 l-up:
 	$(COMPOSE_LOCAL) up -d
+l-restart:
+	$(COMPOSE_LOCAL) restart
 l-stop:
 	$(COMPOSE_LOCAL) stop
 l-down:
