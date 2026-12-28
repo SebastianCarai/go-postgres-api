@@ -25,7 +25,7 @@ func HomepageFeedHandler(w http.ResponseWriter, r *http.Request){
 	// Get rows from 
 	rows, queryErr := db.Pool.Query(
 		r.Context(), 
-		`explain (analyze, buffers) WITH feed AS MATERIALIZED (
+		`WITH feed AS MATERIALIZED (
 			SELECT
 				p.id,
 				p.created_at
