@@ -3,20 +3,19 @@ package metrics
 import (
 	"net/http"
 
-	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-func InitMetrics() error{
+
+func InitServerMetrics() error{
 	mux := http.NewServeMux()
 
-	reg := prometheus.NewRegistry()
-	reg.MustRegister(
+	Reg.MustRegister(
 		collectors.NewGoCollector(),
 		collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}),
 	)
-	mux.Handle("GET /metrics", promhttp.HandlerFor(reg, promhttp.HandlerOpts{}))
+	mux.Handle("GET /metrics", promhttp.HandlerFor(Reg, promhttp.HandlerOpts{}))
 
 	return http.ListenAndServe(":2112", mux)
 }

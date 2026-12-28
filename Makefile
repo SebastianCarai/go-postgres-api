@@ -7,6 +7,8 @@ COMPOSE_LOCAL = $(COMPOSE) -f docker-compose.local.yml
 MONITOR_LOCAL = $(COMPOSE) -f monitoring.local.yml
 
 # VPS
+build-api:
+	$(COMPOSE_VPS) up -d --build --no-deps api
 up:
 	$(COMPOSE_VPS) up -d
 restart:
@@ -28,6 +30,8 @@ restart-db:
 
 
 # Local
+l-build-api:
+	$(COMPOSE_LOCAL) up -d --build api
 l-up:
 	$(COMPOSE_LOCAL) up -d
 l-restart:

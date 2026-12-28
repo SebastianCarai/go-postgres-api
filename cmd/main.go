@@ -15,13 +15,18 @@ func main(){
 
 	logger.SetLogger()
 
-	go func ()  {
-		if err := metrics.InitMetrics(); err != nil {
-			slog.Error("Failed to start metrics endpoint on port :2112", "error", err.Error())
+	db.ConnectDB()
+
+	metrics.RegisterPgxpoolMetrics(db.Pool)
+
+	go func() {
+		if err := metrics.InitServerMetrics(); err != nil {
+			slog.Error(
+				"Failed to start metrics endpoint on port :2112",
+				"error", err.Error(),
+			)
 		}
 	}()
-
-	db.ConnectDB()
 
 	mux := http.NewServeMux()
 	routes.SetupRoutes(mux)
