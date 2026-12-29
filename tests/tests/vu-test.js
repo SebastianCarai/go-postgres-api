@@ -3,6 +3,7 @@ import http from 'k6/http';
 import { createPostBody, getRandomVal, checkSuccess } from '../modules/utils.js';
 import { SharedArray } from "k6/data";
 import exec from 'k6/execution';
+export { handleSummary } from '../modules/summary.js';
 
 
 const tokens = new SharedArray("tokens", () => {
