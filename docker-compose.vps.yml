@@ -25,6 +25,8 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
+    ports:
+      - "127.0.0.1:5432:5432"
     networks:
       - api-network
     healthcheck:
