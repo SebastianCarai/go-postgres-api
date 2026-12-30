@@ -1,3 +1,4 @@
+# Go server and Postgres DB
 services:
   api:
     build: .
